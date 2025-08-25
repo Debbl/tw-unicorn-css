@@ -1,0 +1,55 @@
+{
+  "name": "tw-unicorn-css",
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.15.0",
+  "description": "starter-ts",
+  "author": "Brendan Dash <me@aiwan.run> (https://aiwan.run)",
+  "license": "MIT",
+  "homepage": "https://github.com/Debbl/tw-unicorn-css#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Debbl/tw-unicorn-css.git"
+  },
+  "bugs": "https://github.com/Debbl/tw-unicorn-css/issues",
+  "keywords": [
+    "tw-unicorn-css",
+    "tailwindcss",
+    "plugin",
+    "unicorn",
+    "tailwindcss-utility"
+  ],
+  "exports": {
+    ".": "./dist/tw-unicorn.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/tw-unicorn.css",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tailwindcss -i ./src/tw-unicorn.css -o ./dist/tw-unicorn.css && node ./transform.ts ./dist/tw-unicorn.css",
+    "release": "pnpm build && bumpp && pnpm publish",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepare": "simple-git-hooks"
+  },
+  "devDependencies": {
+    "@debbl/eslint-config": "^3.12.1",
+    "@tailwindcss/cli": "^4.1.12",
+    "@types/node": "^24.3.0",
+    "bumpp": "^10.2.3",
+    "eslint": "^9.33.0",
+    "lint-staged": "^16.1.5",
+    "simple-git-hooks": "^2.13.1",
+    "typescript": "^5.9.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint --fix"
+  }
+}

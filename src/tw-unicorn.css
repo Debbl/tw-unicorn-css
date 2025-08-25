@@ -1,0 +1,13 @@
+@utility grid-cols-fill-* {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(calc(--value(number) * var(--spacing)), 1fr)
+  );
+}
+
+@utility grid-cols-fit-* {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(calc(--value(number) * var(--spacing)), 1fr)
+  );
+}
