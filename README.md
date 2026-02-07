@@ -27,7 +27,7 @@ Add the following line to your `app.css` or `globals.css` file:
 }
 ```
 
-### `grid-rows-fit-*`
+### `grid-cols-fit-*`
 
 ```css
 .grid-cols-fill-12 {
